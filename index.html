@@ -385,10 +385,18 @@
       }
       .hero-date{ font-family:var(--serif); font-size:1.22rem; font-style:italic; color:var(--cream); margin:.45rem 0 0; }
       .hero-place{ color:var(--cream-soft); font-size:.95rem; margin:.55rem 0 0; letter-spacing:.04em; }
-      .scroll-hint{ margin:2.2rem auto 0; width:22px; height:36px; border:1px solid var(--line); border-radius:12px; position:relative; }
-      .scroll-hint::after{ content:""; position:absolute; left:50%; top:7px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:var(--gold-2); animation:hint 2.2s ease-in-out infinite; }
-      @keyframes hint{ 0%,100%{ transform:translateY(0); opacity:1;} 55%{ transform:translateY(11px); opacity:.25;} }
-      @media (prefers-reduced-motion: reduce){ .scroll-hint::after{ animation:none; } }
+      .scroll-hint{ margin:1.6rem auto 0; display:flex; justify-content:center; position:relative; }
+      .scroll-hint svg{
+        width:68px; height:68px; display:block;
+        color:var(--gold-2);
+        filter:drop-shadow(0 0 10px rgba(233,207,143,.85)) drop-shadow(0 6px 16px rgba(0,0,0,.6));
+        animation:scrollBounce 1.5s ease-in-out infinite;
+      }
+      @keyframes scrollBounce{
+        0%,100%{ transform:translateY(0); opacity:1; }
+        50%{ transform:translateY(14px); opacity:.92; }
+      }
+      @media (prefers-reduced-motion: reduce){ .scroll-hint svg{ animation:none; } }
 
       /* ---------- invitation text ---------- */
       .invite-text{ font-family:var(--serif); font-size:1.24rem; line-height:1.8; color:var(--cream); text-align:center; max-width:31rem; margin:0 auto; }
@@ -626,7 +634,7 @@
           <h1 class="hero-name" id="heroName">Altantuya</h1>
           <p class="hero-date" id="heroDate">2027 оны 1 дүгээр сарын 16 · Бямба гараг · 11:30</p>
           <p class="hero-place" id="heroPlace">T.Y. HARBOR · Токио</p>
-          <div class="scroll-hint" aria-hidden="true"></div>
+          <div class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l8 8 8-8"/><path d="M4 12l8 8 8-8" opacity=".55"/></svg></div>
         </div>
       </section>
 
